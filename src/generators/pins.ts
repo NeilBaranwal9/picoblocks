@@ -20,7 +20,7 @@ define('digital_write', (block, generator) => {
 define('digital_read', (block, generator) => {
   generator.requireMachine('Pin');
   const pin = block.getFieldValue('PIN');
-  return [`Pin(${pin}, Pin.IN).value()`, Order.FUNCTION_CALL];
+  return [`Pin(${pin}, Pin.OUT).value()`, Order.FUNCTION_CALL];
 });
 
 define('pwm_write', (block, generator) => {
